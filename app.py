@@ -185,3 +185,51 @@ st.write(
     scenario_chart["Predicted Biomass"].max()
 )
 
+#------------------------------------------
+
+# Model Performance Section
+
+st.divider()
+
+st.header("Model Performance")
+
+st.write(
+    "Evaluation metrics obtained from the model's test dataset."
+)
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Mean Absolute Error (MAE)",
+    "0.1290"
+)
+
+col2.metric(
+    "Root Mean Squared Error (RMSE)",
+    "0.1623"
+)
+
+col3.metric(
+    "R² Score",
+    "0.1659"
+)
+
+st.warning(
+    "The model currently has limited predictive accuracy. "
+    "These metrics should be interpreted as preliminary results."
+)
+
+
+# Display irradiance vs predicted biomass graph
+st.subheader("Irradiance vs Predicted Biomass")
+
+st.line_chart(
+    scenario_chart,
+    x="Irradiance",
+    y="Predicted Biomass"
+)
+
+st.caption(
+    "Predictions are experimental model estimates, "
+    "not validated biological measurements."
+)
